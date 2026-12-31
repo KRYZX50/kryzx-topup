@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRYZX TOPUP</title>
+<style>
+body{margin:0;background:#10101c;color:white;font-family:Arial;text-align:center}
+header{background:#21163b;padding:20px;color:#bd9aff}
+main{max-width:450px;margin:25px auto;padding:15px}
+.card{background:#211e32;padding:20px;border-radius:15px;margin:15px 0}
+input,select,button{width:100%;padding:14px;margin-top:12px;box-sizing:border-box;border-radius:9px;font-size:16px}
+input,select{background:#302b42;color:white;border:1px solid #8062b8}
+button{background:#8b5cf6;color:white;border:0;font-weight:bold}
+footer{color:#aaa;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>💎 KRYZX TOPUP</h1>
+<p>FREE FIRE DIAMOND STORE BD</p>
+</header>
+<main>
+<div class="card">
+<h2>TOP UP YOUR DIAMONDS</h2>
+<p>সহজ ও সুন্দর Top-up Experience</p>
+</div>
+<div class="card">
+<h3>Player UID</h3>
+<input id="uid" placeholder="Enter Free Fire UID">
+<h3>Select Package</h3>
+<select id="pack">
+<option>100 Diamonds</option>
+<option>310 Diamonds</option>
+<option>520 Diamonds</option>
+<option>1060 Diamonds</option>
+<option>2180 Diamonds</option>
+<option>5600 Diamonds</option>
+</select>
+<button onclick="order()">Preview Order</button>
+<p id="result"></p>
+</div>
+</main>
+<footer>KRYZX TOPUP © 2026</footer>
+<script>
+function order(){
+let u=document.getElementById('uid').value.trim();
+let p=document.getElementById('pack').value;
+document.getElementById('result').innerText=
+/^[0-9]{5,15}$/.test(u)
+?'Demo Order: '+p+' | UID: '+u+' | Payment not connected.'
+:'সঠিক Player UID লিখুন।';
+}
+</script>
+</body>
+</html>
