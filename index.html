@@ -2,78 +2,203 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KRYZX TOPUP</title>
+
 <style>
-body{margin:0;background:#10101c;color:white;font-family:Arial;text-align:center}
-header{background:#21163b;padding:20px;color:#bd9aff}
-main{max-width:450px;margin:25px auto;padding:15px}
-.card{background:#211e32;padding:20px;border-radius:15px;margin:15px 0}
-input,select,button{width:100%;padding:14px;margin-top:12px;box-sizing:border-box;border-radius:9px;font-size:16px}
-input,select{background:#302b42;color:white;border:1px solid #8062b8}
-button{background:#8b5cf6;color:white;border:0;font-weight:bold}
-footer{color:#aaa;padding:20px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090914;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  background: linear-gradient(135deg,#171044,#381078);
+  border-bottom: 2px solid #a855f7;
+}
+
+header h1 {
+  color: #d8a4ff;
+  font-size: 30px;
+  margin: 5px;
+}
+
+header p {
+  color: #ddd;
+}
+
+.container {
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 22px;
+  background: #171725;
+  border: 1px solid #6335a5;
+  border-radius: 16px;
+}
+
+h2 {
+  text-align: center;
+  color: #d8a4ff;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #7041a8;
+  background: #10101c;
+  color: white;
+  font-size: 16px;
+}
+
+.payment {
+  margin-top: 20px;
+  padding: 15px;
+  background: #242039;
+  border-radius: 10px;
+  line-height: 1.8;
+}
+
+.number {
+  color: #70f5b2;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 22px;
+  background: linear-gradient(90deg,#8b35ff,#c026d3);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.note {
+  color: #bbb;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>💎 KRYZX TOPUP</h1>
-<p>FREE FIRE DIAMOND STORE BD</p>
+  <h1>KRYZX TOPUP</h1>
+  <p>Fast & Easy Diamond Top Up</p>
 </header>
-<main>
-<div class="card">
-<h2>TOP UP YOUR DIAMONDS</h2>
-<p>সহজ ও সুন্দর Top-up Experience</p>
+
+<div class="container">
+
+  <h2>Place Your Order</h2>
+
+  <label>Player UID</label>
+  <input id="uid" type="text"
+  placeholder="Enter Free Fire UID">
+
+  <label>Select Diamond Package</label>
+  <select id="pack">
+    <option value="">Select Package</option>
+    <option value="25 Diamonds">25 Diamonds</option>
+    <option value="50 Diamonds">50 Diamonds</option>
+    <option value="115 Diamonds">115 Diamonds</option>
+    <option value="240 Diamonds">240 Diamonds</option>
+    <option value="355 Diamonds">355 Diamonds</option>
+    <option value="610 Diamonds">610 Diamonds</option>
+    <option value="1240 Diamonds">1240 Diamonds</option>
+    <option value="2530 Diamonds">2530 Diamonds</option>
+  </select>
+
+  <label>Payment Method</label>
+  <select id="method" onchange="showPayment()">
+    <option value="">Select Payment</option>
+    <option value="bKash">bKash</option>
+    <option value="Nagad">Nagad</option>
+  </select>
+
+  <div class="payment">
+    <b>Send Money Number:</b>
+    <div class="number">01866442772</div>
+    <small>Send Money করে Transaction ID দিন।</small>
+  </div>
+
+  <label>Transaction ID (TrxID)</label>
+  <input id="trxid" type="text"
+  placeholder="Enter Transaction ID">
+
+  <button onclick="order()">
+    ORDER ON WHATSAPP
+  </button>
+
+  <p class="note">
+    Payment করার পর সঠিক Transaction ID দিন।
+    PIN বা OTP কখনো শেয়ার করবেন না।
+  </p>
+
 </div>
-<div class="card">
-<h3>Player UID</h3>
-<input id="uid" placeholder="Enter Free Fire UID">
-<h3>Select Package</h3>
-<select id="pack">
-<option>100 Diamonds</option>
-<option>310 Diamonds</option>
-<option>520 Diamonds</option>
-<option>1060 Diamonds</option>
-<option>2180 Diamonds</option>
-<option>5600 Diamonds</option>
-</select>
-<button onclick="order()">Preview Order</button>
-<p id="result"></p>
-</div>
-</main>
-<footer>KRYZX TOPUP © 2026</footer>
-<script>
-function order(){
-let u=document.getElementById('uid').value.trim();
-let p=document.getElementById('pack').value;
-document.getElementById('result').innerText=
-/^[0-9]{5,15}$/.test(u)
-?'Demo Order: '+p+' | UID: '+u+' | Payment not connected.'
-:'সঠিক Player UID লিখুন।';
-}
-</script>
+
+<footer>
+  © 2026 KRYZX TOPUP | All Rights Reserved
+</footer>
+
 <script>
 function order() {
-  const uid = document.getElementById('uid').value.trim();
-  const pack = document.getElementById('pack').value;
-  const method = document.getElementById('method').value;
-  const trxid = document.getElementById('trxid').value.trim();
 
-  if (!uid || !trxid) {
-    alert('UID এবং Transaction ID দিন');
+  const uid = document.getElementById("uid").value.trim();
+  const pack = document.getElementById("pack").value;
+  const method = document.getElementById("method").value;
+  const trxid = document.getElementById("trxid").value.trim();
+
+  if (!uid || !pack || !method || !trxid) {
+    alert("Please fill in all fields!");
     return;
   }
 
   const message =
-    'KRYZX TOPUP ORDER\n' +
-    'UID: ' + uid + '\n' +
-    'Package: ' + pack + '\n' +
-    'Payment: ' + method + '\n' +
-    'TrxID: ' + trxid;
+    "KRYZX TOPUP - NEW ORDER\n\n" +
+    "Player UID: " + uid + "\n" +
+    "Diamond Package: " + pack + "\n" +
+    "Payment Method: " + method + "\n" +
+    "Transaction ID: " + trxid + "\n\n" +
+    "Please verify my payment.";
 
-  window.location.href =
-    'https://wa.me/8801866442772?text=' +
+  const whatsappURL =
+    "https://wa.me/8801866442772?text=" +
     encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
 }
-</script></body>
+</script>
+
+</body>
 </html>
