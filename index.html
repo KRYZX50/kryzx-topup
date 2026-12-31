@@ -52,5 +52,28 @@ document.getElementById('result').innerText=
 :'সঠিক Player UID লিখুন।';
 }
 </script>
-</body>
+<script>
+function order() {
+  const uid = document.getElementById('uid').value.trim();
+  const pack = document.getElementById('pack').value;
+  const method = document.getElementById('method').value;
+  const trxid = document.getElementById('trxid').value.trim();
+
+  if (!uid || !trxid) {
+    alert('UID এবং Transaction ID দিন');
+    return;
+  }
+
+  const message =
+    'KRYZX TOPUP ORDER\n' +
+    'UID: ' + uid + '\n' +
+    'Package: ' + pack + '\n' +
+    'Payment: ' + method + '\n' +
+    'TrxID: ' + trxid;
+
+  window.location.href =
+    'https://wa.me/8801866442772?text=' +
+    encodeURIComponent(message);
+}
+</script></body>
 </html>
